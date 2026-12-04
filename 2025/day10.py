@@ -57,6 +57,27 @@ for lights, buttons, _ in data:
         for i in range(len(buttons)):
             q.append((copy(cur), buttons[i], count))
 
+
 print(f"ans1= {ans1}")
+
+
+for _, buttons, joltage_req in data:
+    A = []
+
+    print(buttons, joltage_req)
+    for idx, req in enumerate(joltage_req):
+        row = []
+        for btx_idx, btn in enumerate(buttons):
+            if idx in btn:
+                row.append(1)
+            else:
+                row.append(0)
+
+        row.append(req)
+        A.append(row)
+
+    pprint(A)
+
+    break
 
 print(f"took={datetime.now() - start}")
