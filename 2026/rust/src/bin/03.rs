@@ -7,7 +7,7 @@ struct Point {
 }
 
 pub fn main() {
-    let input = fs::read_to_string("ex.txt").unwrap().trim().to_owned();
+    let input = fs::read_to_string("03.txt").unwrap().trim().to_owned();
 
     let map: Vec<Vec<char>> = input.lines().map(|l| l.chars().collect()).collect();
 
