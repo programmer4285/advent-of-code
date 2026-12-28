@@ -231,13 +231,9 @@ fn p2(input: &str) -> (f64, f64) {
     let mut mat = build_mat(&header, &equations);
     let pivots = gauss(&mut mat);
 
-    let mut idx_to_id = HashMap::new();
-
     let mut x = -1.0;
     let mut y = -1.0;
     header.iter().enumerate().for_each(|(idx, id)| {
-        idx_to_id.insert(idx, *id);
-
         if *id == "X" {
             let row = &mat[pivots[idx]];
 
