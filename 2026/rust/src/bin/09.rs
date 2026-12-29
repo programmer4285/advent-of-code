@@ -136,15 +136,19 @@ fn build_traces(mat: &mut Vec<Vec<char>>) -> usize {
                 continue;
             }
 
-            // case 13: left/right are |
-            if (c == 0 || mat[r][c - 1] == '|') && (c == c_max || mat[r][c + 1] == '|') {
+            // case 13: left/right are blocked
+            if (c == 0 || (!connects_right(mat[r][c - 1]) && mat[r][c - 1] != '.'))
+                && (c == c_max || (!connects_left(mat[r][c + 1]) && mat[r][c + 1] != '.'))
+            {
                 mat[r][c] = '|';
                 traces += 1;
                 continue;
             }
 
-            // case 14: top/bottom are -
-            if (r == 0 || mat[r - 1][c] == '-') && (r == r_max || mat[r + 1][c] == '-') {
+            // case 14: top/bottom are blocked
+            if (r == 0 || (!connects_bottom(mat[r - 1][c]) && mat[r - 1][c] != '.'))
+                && (r == r_max || (!connects_top(mat[r + 1][c]) && mat[r + 1][c] != '.'))
+            {
                 mat[r][c] = '-';
                 traces += 1;
                 continue;
